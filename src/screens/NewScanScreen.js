@@ -17,47 +17,56 @@ import { COLORS } from "../constants/theme";
 
 export default function NewScanScreen({ navigation }) {
   const [website, setWebsite] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleScan = () => {
-    if (!website.trim()) {
-      Alert.alert("Website required", "Please enter a website address.");
-      return;
-    }
+  
+const handleScan = () => {
+  if (!website.trim()) {
+    Alert.alert("Website required", "Please enter a website address.");
+    return;
+  }
 
-    const cleanedWebsite = website.trim();
+  const cleanedWebsite = website.trim();
 
-    const normalizedWebsite = /^https?:\/\//i.test(cleanedWebsite)
-      ? cleanedWebsite
-      : `https://${cleanedWebsite}`;
+  const normalizedWebsite = /^https?:\/\//i.test(cleanedWebsite)
+    ? cleanedWebsite
+    : `https://${cleanedWebsite}`;
 
-    let parsedUrl;
+  let parsedUrl;
 
-    try {
-      parsedUrl = new URL(normalizedWebsite);
-    } catch {
-      Alert.alert("Invalid website", "Please enter a valid website address.");
-      return;
-    }
+  try {
+    parsedUrl = new URL(normalizedWebsite);
+  } catch {
+    Alert.alert("Invalid website", "Please enter a valid website address.");
+    return;
+  }
 
-    const hostname = parsedUrl.hostname;
+  const hostname = parsedUrl.hostname;
 
-    if (
-      !hostname.includes(".") ||
-      hostname.startsWith(".") ||
-      hostname.endsWith(".") ||
-      /\s/.test(hostname) ||
-      parsedUrl.username ||
-      parsedUrl.password
-    ) {
-      Alert.alert("Invalid website", "Please enter a valid public website address.");
-      return;
-    }
+  if (
+    !hostname.includes(".") ||
+    hostname.startsWith(".") ||
+    hostname.endsWith(".") ||
+    /\s/.test(hostname) ||
+    parsedUrl.username ||
+    parsedUrl.password
+  ) {
+    Alert.alert("Invalid website", "Please enter a valid public website address.");
+    return;
+  }
 
-    Alert.alert(
-      "Prototype Mode",
-      `Your website address is valid: ${hostname}\n\nReal scanning will be connected to FastAPI in the next stage.`
-    );
-  };
+  setLoading(true);
+
+  // Temporary simulation of scanning.
+  setTimeout(() => {
+    setLoading(false);
+
+    navigation.navigate("ScanResult", {
+      website: hostname,
+    });
+  }, 1500);
+};
+
 
   return (
     <KeyboardAvoidingView
@@ -112,6 +121,8 @@ export default function NewScanScreen({ navigation }) {
         <CustomButton
           title="Scan Website"
           onPress={handleScan}
+          loading={loading}
+          disabled={loading}
         />
 
         <Text style={styles.note}>

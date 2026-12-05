@@ -6,6 +6,8 @@ import LoginScreen from "../screens/LoginScreen";
 import SignupScreen from "../screens/SignupScreen";
 import HomeScreen from "../screens/HomeScreen";
 import NewScanScreen from "../screens/NewScanScreen";
+import ScanResultScreen from "../screens/ScanResultScreen";
+import CheckDetailsScreen from "../screens/CheckDetailsScreen";
 
 import { COLORS } from "../constants/theme";
 
@@ -38,10 +40,7 @@ export default function AppNavigator() {
       <Stack.Screen
         name="Signup"
         component={SignupScreen}
-        options={{
-          title: "Create Account",
-          headerBackTitle: "Back",
-        }}
+        options={{ title: "Create Account" }}
       />
 
       <Stack.Screen
@@ -53,10 +52,19 @@ export default function AppNavigator() {
       <Stack.Screen
         name="NewScan"
         component={NewScanScreen}
-        options={{
-          title: "New Scan",
-          headerBackTitle: "Home",
-        }}
+        options={{ title: "New Scan" }}
+      />
+
+      <Stack.Screen
+        name="ScanResult"
+        component={ScanResultScreen}
+        options={{ title: "Scan Report" }}
+      />
+
+      <Stack.Screen
+        name="CheckDetails"
+        component={CheckDetailsScreen}
+        options={{ title: "Check Details" }}
       />
     </Stack.Navigator>
   );
